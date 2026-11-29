@@ -4,10 +4,10 @@
   "codeowners": [],
   "config_flow": true,
   "dependencies": ["http", "frontend"],
-  "documentation": "https://github.com/YOUR-GITHUB-USER/ha-wd-pr4100",
+  "documentation": "https://github.com/pstoian/ha-wd-pr4100",
   "integration_type": "device",
   "iot_class": "local_polling",
-  "issue_tracker": "https://github.com/YOUR-GITHUB-USER/ha-wd-pr4100/issues",
+  "issue_tracker": "https://github.com/pstoian/ha-wd-pr4100/issues",
   "requirements": ["asyncssh>=2.14.0"],
   "version": "0.1.0"
 }
