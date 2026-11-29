@@ -1,0 +1,51 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "WD My Cloud PR4100",
+        "description": "SNMP must be enabled on the NAS (dashboard > Settings > Network > SNMP). SSH is optional but needed for RAID state and SMART health: enable it in dashboard > Settings > Network > SSH and enter that login below. Leave the SSH password empty for SNMP only.",
+        "data": {
+          "host": "IP address or hostname",
+          "name": "Name (optional)",
+          "snmp_community": "SNMP community",
+          "ssh_username": "SSH username",
+          "ssh_password": "SSH password"
+        },
+        "data_description": {
+          "host": "Use a fixed IP or a DHCP reservation for the NAS.",
+          "name": "Defaults to the name the NAS reports.",
+          "ssh_username": "Normally sshd on WD OS 5."
+        }
+      },
+      "reauth_confirm": {
+        "title": "SSH login for {host}",
+        "description": "The NAS refused the SSH login. Enter the current SSH username and password.",
+        "data": {
+          "ssh_username": "SSH username",
+          "ssh_password": "SSH password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The NAS did not answer SNMP. Check the IP address, the community string, that SNMP is enabled, and that UDP port 161 is reachable from Home Assistant.",
+      "not_wd": "That device answered SNMP but is not a WD NAS.",
+      "invalid_auth": "The NAS refused the SSH login.",
+      "ssh_failed": "SSH did not work. Check that SSH is enabled on the NAS and look at the Home Assistant log for details."
+    },
+    "abort": {
+      "already_configured": "This NAS is already configured.",
+      "reauth_successful": "SSH login updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Polling",
+        "data": {
+          "snmp_interval": "SNMP update interval (seconds)",
+          "ssh_interval": "SSH update interval (seconds)"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+Personalities : [linear] [raid0] [raid1] [raid10] [raid6] [raid5] [raid4]
+md1 : active raid5 sdf2[4] sdd2[3] sdc2[2] sdb2[1]
+      58582885824 blocks super 1.0 level 5, 64k chunk, algorithm 2 [4/3] [_UUU]
+      [==>..................]  recovery = 12.3% (2401234567/19527628608) finish=1234.5min speed=123456K/sec
+      bitmap: 2/146 pages [8KB], 65536KB chunk
+
+md0 : active raid1 sdf1[4] sdd1[3] sdc1[2] sdb1[1]
+      2094080 blocks super 1.2 [4/4] [UUUU]
+
+unused devices: <none>

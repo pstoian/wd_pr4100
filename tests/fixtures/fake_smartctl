@@ -1,0 +1,45 @@
+#!/bin/sh
+# Fake smartctl: last argument is the device path.
+for a; do dev="$a"; done
+name=$(basename "$dev")
+mode=info
+for a; do [ "$a" = "-l" ] && mode=errlog; done
+case "$name" in
+  sdb) serial=8LJG7HAR; temp=49; poh=27230; realloc=0; errs="";;
+  sdc) serial=8LJG0XYN; temp=50; poh=27230; realloc=0; errs="";;
+  sdd) serial=8LJ9YRER; temp=49; poh=27231; realloc=2; errs="";;
+  sdf) serial=8LHXUB9R; temp=48; poh=27234; realloc=0; errs="";;
+  sde) echo "Device is in STANDBY mode, exit(2)"; exit 2;;
+esac
+if [ "$mode" = errlog ]; then
+  echo "smartctl 7.2 2020-12-30 r5155 [x86_64-linux-4.14.22] (local build)"
+  echo "=== START OF READ SMART DATA SECTION ==="
+  echo "SMART Error Log Version: 1"
+  if [ "$name" = sdd ]; then echo "ATA Error Count: 3 (device log contains only the most recent five errors)"; else echo "No Errors Logged"; fi
+  exit 0
+fi
+cat <<OUT
+smartctl 7.2 2020-12-30 r5155 [x86_64-linux-4.14.22] (local build)
+Copyright (C) 2002-20, Bruce Allen, Christian Franke, www.smartmontools.org
+
+=== START OF INFORMATION SECTION ===
+Device Model:     WDC WD201KFGX-68BKJN0
+Serial Number:    $serial
+User Capacity:    20,000,588,955,648 bytes [20.0 TB]
+
+=== START OF READ SMART DATA SECTION ===
+SMART overall-health self-assessment test result: PASSED
+
+SMART Attributes Data Structure revision number: 16
+Vendor Specific SMART Attributes with Thresholds:
+ID# ATTRIBUTE_NAME          FLAG     VALUE WORST THRESH TYPE      UPDATED  WHEN_FAILED RAW_VALUE
+  1 Raw_Read_Error_Rate     0x002f   100   100   001    Pre-fail  Always       -       0
+  5 Reallocated_Sector_Ct   0x0033   100   100   001    Pre-fail  Always       -       $realloc
+  9 Power_On_Hours          0x0012   098   098   000    Old_age   Always       -       $poh
+194 Temperature_Celsius     0x0002   120   120   000    Old_age   Always       -       $temp (Min/Max 22/55)
+196 Reallocated_Event_Count 0x0032   100   100   000    Old_age   Always       -       0
+197 Current_Pending_Sector  0x0022   100   100   000    Old_age   Always       -       0
+198 Offline_Uncorrectable   0x0008   100   100   000    Old_age   Offline      -       0
+199 UDMA_CRC_Error_Count    0x000a   100   100   000    Old_age   Always       -       0
+
+OUT
